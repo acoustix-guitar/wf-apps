@@ -1,403 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+  ============================================================
+  Wolfram Fiedler Web Apps – einfache Landing Page
+  ============================================================
+
+  Diese Datei enthält alles: HTML und CSS.
+  JavaScript wird für diese Seite nicht gebraucht.
+
+  SO BEARBEITEST DU DIE SEITE:
+  1. Suche im Code nach dem Wort PLATZHALTER.
+  2. Ersetze bei jeder Kachel:
+     - den Link zur externen Seite,
+     - den Screenshot-Platzhalter durch dein Bild,
+     - den Titel,
+     - den kurzen Beschreibungstext.
+  3. Speichere die Datei und lade sie zusammen mit den
+     Screenshot-Dateien auf deinen Webspace hoch.
+
+  WIE DU EINE WEITERE KACHEL HINZUFÜGST:
+  Eine ausführliche Anleitung steht weiter unten im Code,
+  direkt über den beiden Kacheln (Suche nach: NEUE KACHEL).
+  ============================================================
+-->
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wolfram Fiedler Music Apps</title>
-<meta name="description" content="Übersicht der Musik- und Gitarren-Apps von Wolfram Fiedler.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
 
-<style>
-  /* ============================================================
-     WOLFRAM FIEDLER MUSIC APPS – One Page
-     Reines HTML/CSS/JS, keine externen Module, keine Frameworks.
-     ============================================================ */
+  <!-- PLATZHALTER: Titel der Seite (erscheint im Browser-Tab) -->
+  <title>Wolfram Fiedler Web Apps</title>
 
-  :root{
-    --cream:        #FAF6EE;
-    --cream-deep:   #F1EBDD;
-    --ink:          #2B241C;
-    --terracotta:   #B85C36;
-    --terracotta-d: #9A4A2A;
-    --teal:         #2C6C68;
-    --sage:         #7C8B6A;
-    --sage-light:   #E4E9DA;
-    --focus-ring:   #1B4A47;
-
-    --font-body: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
-
-    --step-0: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);   /* Fließtext */
-    --step-1: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem);      /* Kartentitel */
-    --step-2: clamp(2.1rem, 1.6rem + 2vw, 3.2rem);        /* Abschnittstitel */
-    --step-3: clamp(2.6rem, 1.8rem + 3.5vw, 4.6rem);      /* Hero-Titel */
-  }
-
-  *, *::before, *::after{ box-sizing: border-box; }
-
-  html{ scroll-behavior: smooth; }
-
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior: auto; }
-    *, *::before, *::after{
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-      scroll-behavior: auto !important;
+  <style>
+    /* --------------------------------------------------------
+       GRUNDLAGEN
+       Hier musst du normalerweise nichts ändern.
+       -------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
     }
-  }
 
-  body{
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: var(--step-0);
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--cream);
-    -webkit-font-smoothing: antialiased;
-  }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+      line-height: 1.5;
+      /* Abstand unten, damit auf dem Handy nichts verdeckt wird */
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    }
 
-  img{ max-width: 100%; display: block; }
+    /* Inhalt in der Mitte, nicht zu breit */
+    .seite {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
 
-  a{ color: inherit; }
+    /* --------------------------------------------------------
+       ÜBERSCHRIFT
+       -------------------------------------------------------- */
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin: 0 0 40px;
+    }
 
-  /* ---------- Skip Link (Barrierefreiheit) ---------- */
-  .skip-link{
-    position: absolute;
-    left: 1rem;
-    top: -60px;
-    background: var(--ink);
-    color: var(--cream);
-    padding: 0.9rem 1.4rem;
-    border-radius: 0.5rem;
-    font-weight: 700;
-    z-index: 100;
-    transition: top 0.2s ease;
-  }
-  .skip-link:focus{ top: 1rem; }
+    /* --------------------------------------------------------
+       KACHEL-RASTER
+       Die Kacheln stehen nebeneinander, wenn genug Platz ist,
+       und untereinander auf schmalen Bildschirmen (Handy).
+       Neue Kacheln ordnen sich automatisch ein.
+       -------------------------------------------------------- */
+    .kacheln {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
 
-  /* ---------- Sichtbarer Fokus überall ---------- */
-  a:focus-visible,
-  button:focus-visible{
-    outline: 3px solid var(--focus-ring);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
+    /* --------------------------------------------------------
+       EINE KACHEL
+       Die ganze Kachel ist ein Link zur externen Seite.
+       -------------------------------------------------------- */
+    .kachel {
+      display: block;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* ---------- Kopfbereich ---------- */
-  header.site-header{
-    padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
+    .kachel:hover {
+      border-color: #999;
+    }
 
-  .brand{
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.35rem;
-    color: var(--terracotta-d);
-    letter-spacing: 0.01em;
-  }
+    .kachel:focus-visible {
+      outline: 3px solid #005fcc;
+      outline-offset: 2px;
+    }
 
-  /* ---------- Hero ---------- */
-  .hero{
-    position: relative;
-    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 9vw, 7rem);
-    overflow: hidden;
-    text-align: center;
-  }
+    /* --------------------------------------------------------
+       SCREENSHOT
+       Gilt für den grauen Platzhalter und später für das
+       echte Bild (<img class="screenshot" ...>).
+       Das Seitenverhältnis 16:10 kannst du hier ändern,
+       z. B. auf 4 / 3, wenn deine Screenshots so aussehen.
+       -------------------------------------------------------- */
+    .screenshot {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
 
-  /* Aquarell-Untermalung im Hintergrund (Signature-Element) */
-  .hero::before,
-  .hero::after{
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.35;
-    z-index: 0;
-  }
-  .hero::before{
-    width: 26rem; height: 26rem;
-    background: var(--terracotta);
-    top: -8rem; left: -6rem;
-  }
-  .hero::after{
-    width: 22rem; height: 22rem;
-    background: var(--teal);
-    bottom: -9rem; right: -5rem;
-    opacity: 0.28;
-  }
+    /* Graue Fläche, solange noch kein Screenshot eingefügt ist */
+    .screenshot-platzhalter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e8e8e8;
+      border: 2px dashed #bbb;
+      color: #666;
+      text-align: center;
+      padding: 16px;
+    }
 
-  .hero-inner{ position: relative; z-index: 1; max-width: 52rem; margin: 0 auto; }
+    /* Titel der Web App in der Kachel */
+    .kachel h2 {
+      font-size: 1.25rem;
+      margin: 0 0 8px;
+    }
 
-  .eyebrow{
-    font-family: var(--font-display);
-    font-style: italic;
-    color: var(--teal);
-    font-size: 1.15rem;
-    letter-spacing: 0.04em;
-    margin: 0 0 0.75rem;
-  }
+    /* Kurzer Beschreibungstext in der Kachel */
+    .kachel p {
+      margin: 0 0 16px;
+      color: #444;
+    }
 
-  h1.hero-title{
-    font-family: var(--font-display);
-    font-size: var(--step-3);
-    line-height: 1.08;
-    margin: 0 0 1.25rem;
-    color: var(--ink);
-    font-weight: 700;
-  }
-  h1.hero-title .accent{ color: var(--terracotta-d); }
+    /* Link-Text unten in der Kachel */
+    .link-text {
+      color: #005fcc;
+      font-weight: bold;
+    }
 
-  .hero-sub{
-    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
-    max-width: 38rem;
-    margin: 0 auto;
-    color: #4A4136;
-  }
-
-  /* ---------- Saiten-Trenner (Signature-Element) ---------- */
-  .string-divider{
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0;
-  }
-  .string-divider path{
-    stroke: var(--sage);
-    stroke-width: 2.5;
-    fill: none;
-    opacity: 0.7;
-  }
-
-  /* ---------- App-Grid ---------- */
-  main{ display: block; }
-
-  .apps-section{
-    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 8vw, 6rem);
-    background: var(--cream-deep);
-  }
-
-  h2.section-title{
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    text-align: center;
-    max-width: 44rem;
-    margin: 0 auto 3rem;
-    color: var(--ink);
-  }
-
-  .apps-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-    gap: clamp(1.5rem, 3vw, 2.25rem);
-    max-width: 78rem;
-    margin: 0 auto;
-  }
-
-  .app-card{
-    display: block;
-    background: var(--cream);
-    border-radius: 1.1rem;
-    overflow: hidden;
-    text-decoration: none;
-    color: var(--ink);
-    border: 1px solid #E5DDCB;
-    box-shadow: 0 2px 10px rgba(43, 36, 28, 0.06);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .app-card:hover,
-  .app-card:focus-visible{
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(43, 36, 28, 0.14);
-    border-color: var(--terracotta);
-  }
-
-  .app-image-wrap{
-    aspect-ratio: 4 / 3;
-    width: 100%;
-    overflow: hidden;
-    background: var(--sage-light);
-  }
-  .app-image-wrap img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-  .app-card:hover .app-image-wrap img{ transform: scale(1.045); }
-
-  .app-body{ padding: 1.5rem 1.5rem 1.75rem; }
-
-  .app-title{
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    font-weight: 700;
-    margin: 0 0 0.5rem;
-    color: var(--terracotta-d);
-  }
-
-  .app-desc{
-    margin: 0 0 1.1rem;
-    color: #4A4136;
-  }
-
-  .app-link-label{
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 700;
-    color: var(--teal);
-    font-size: 1.05rem;
-  }
-  .app-link-label svg{ width: 1.1em; height: 1.1em; flex-shrink: 0; }
-
-  /* ---------- Footer ---------- */
-  footer.site-footer{
-    padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 3rem;
-    text-align: center;
-    color: #6B6353;
-    font-size: 1.05rem;
-  }
-  footer.site-footer p{ margin: 0.3rem 0; }
-
-  @media (max-width: 480px){
-    header.site-header{ flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-  }
-</style>
+    /* --------------------------------------------------------
+       FUSSZEILE
+       -------------------------------------------------------- */
+    footer {
+      text-align: center;
+      color: #666;
+      margin-top: 48px;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
+  <div class="seite">
 
-<a class="skip-link" href="#app-liste">Zum Inhalt springen</a>
+    <!-- PLATZHALTER: Überschrift der Seite -->
+    <h1>Wolfram Fiedler Web Apps</h1>
 
-<header class="site-header">
-  <div class="brand">Wolfram Fiedler</div>
-</header>
+    <!--
+      ==========================================================
+      NEUE KACHEL HINZUFÜGEN – ANLEITUNG
+      ==========================================================
+      1. Kopiere einen kompletten Kachel-Block, also alles
+         von der Zeile  "KACHEL START"  bis zur Zeile
+         "KACHEL ENDE"  (einschließlich dieser beiden
+         Kommentarzeilen).
+      2. Füge die Kopie direkt vor der Zeile
+         "HIER WEITERE KACHELN EINFÜGEN" ein
+         (sie steht unter der zweiten Kachel).
+      3. Ändere in der neuen Kachel die vier PLATZHALTER:
+         a) href="https://example.com/..."
+            -> Adresse deiner externen Seite
+         b) Screenshot-Platzhalter
+            -> dein Bild, z. B. screenshot3.jpg
+         c) Titel im <h2>...</h2>
+         d) Beschreibungstext im <p>...</p>
+      4. Fertig. Die neue Kachel erscheint automatisch
+         im Raster, auf dem Handy unter den anderen.
+      ==========================================================
+    -->
+    <main class="kacheln">
 
-<section class="hero">
-  <div class="hero-inner">
-    <p class="eyebrow">Gitarre · Musiktheorie · MIDI</p>
-    <h1 class="hero-title">Wolfram Fiedler <span class="accent">Music Apps</span></h1>
-    <p class="hero-sub">
-      Eine Sammlung interaktiver Werkzeuge und Lernangebote rund um das Gitarrespielen –
-      entwickelt für alle, die mit Freude neu einsteigen oder sich weiterentwickeln möchten.
-    </p>
-  </div>
-</section>
+      <!-- ================= KACHEL START: Web App 1 ================= -->
 
-<svg class="string-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path d="M0,20 C150,0 300,40 450,20 C600,0 750,40 900,20 C1050,0 1150,30 1200,18"></path>
-</svg>
+      <!--
+        PLATZHALTER Link:
+        Ersetze https://example.com/app1 durch die Adresse
+        deiner ersten Web App.
+        target="_blank" öffnet die Seite in einem neuen Tab.
+        Wenn du das nicht willst, lösche target="_blank"
+        und rel="noopener" einfach heraus.
+      -->
+      <a class="kachel" href="https://acoustix-guitar.github.io/kdp-buchdesigner/index.html" target="_blank" rel="noopener">
 
-<main id="app-liste" class="apps-section">
-  <h2 class="section-title">Meine Apps im Überblick</h2>
+        <!--
+          PLATZHALTER Screenshot:
+          Ersetze die folgende Zeile (das <div>...</div>)
+          durch dein Bild, zum Beispiel:
 
-  <!-- ================================================================
-       BEARBEITEN: Jede Karte ist ein <a class="app-card" href="...">
-       1) href  -> Link zu deiner externen App-Seite
-       2) img   -> src auf dein eigenes Bild ändern, alt-Text anpassen
-       3) Titel & Beschreibungstext nach Bedarf ändern
-       ================================================================ -->
-  <div class="apps-grid">
+          <img class="screenshot" src="kdp.png" alt="Buch Designer">
 
-    <a class="app-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Gitarren-Player öffnen (öffnet in neuem Tab)">
-      <div class="app-image-wrap">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23C97B5F'/%3E%3Ccircle cx='300' cy='60' r='120' fill='%232C6C68' opacity='0.5'/%3E%3Ccircle cx='60' cy='260' r='140' fill='%23E4E9DA' opacity='0.5'/%3E%3C/svg%3E" alt="Symbolbild Gitarren-Player App">
-      </div>
-      <div class="app-body">
-        <h3 class="app-title">Gitarren-Player</h3>
-        <p class="app-desc">Übe mit Playback-Begleitung und Leadsheet-Anzeige direkt im Browser.</p>
-        <span class="app-link-label">
-          App ansehen
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
-        </span>
-      </div>
-    </a>
+          Die Bilddatei screenshot1.jpg legst du in denselben
+          Ordner wie diese index.html.
+          Den alt-Text beschreibst du kurz, was man sieht.
+        -->
+        <div class="screenshot screenshot-platzhalter"><img class="screenshot" src="kdp.png" alt="Buch Designer"></div>
 
-    <a class="app-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Gitarrendiplom Quiz öffnen (öffnet in neuem Tab)">
-      <div class="app-image-wrap">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%232C6C68'/%3E%3Ccircle cx='320' cy='240' r='130' fill='%23B85C36' opacity='0.45'/%3E%3Ccircle cx='70' cy='40' r='110' fill='%23FAF6EE' opacity='0.4'/%3E%3C/svg%3E" alt="Symbolbild Gitarrendiplom Quiz App">
-      </div>
-      <div class="app-body">
-        <h3 class="app-title">Gitarrendiplom</h3>
-        <p class="app-desc">50 Fragen zur Musiktheorie mit Urkunden-Badges am Ende jeder Runde.</p>
-        <span class="app-link-label">
-          App ansehen
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
-        </span>
-      </div>
-    </a>
+        <!-- PLATZHALTER Titel: Name deiner ersten Web App -->
+        <h2>KDP Buchdesigner</h2>
 
-    <a class="app-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Retro-Diashow öffnen (öffnet in neuem Tab)">
-      <div class="app-image-wrap">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%237C8B6A'/%3E%3Ccircle cx='90' cy='90' r='120' fill='%23B85C36' opacity='0.4'/%3E%3Ccircle cx='330' cy='230' r='110' fill='%23FAF6EE' opacity='0.4'/%3E%3C/svg%3E" alt="Symbolbild Retro-Diashow App">
-      </div>
-      <div class="app-body">
-        <h3 class="app-title">Retro-Diashow</h3>
-        <p class="app-desc">Bilder im Stil der 60er/70er mit passender Musik – im Vollbild genießen.</p>
-        <span class="app-link-label">
-          App ansehen
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
-        </span>
-      </div>
-    </a>
+        <!-- PLATZHALTER Beschreibung: 1–2 kurze Sätze zu dieser Web App -->
+        <p>Buch Designer für AMAZON KDP</p>
 
-    <a class="app-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Foto-Prompt-Generator öffnen (öffnet in neuem Tab)">
-      <div class="app-image-wrap">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23B85C36'/%3E%3Ccircle cx='340' cy='60' r='120' fill='%237C8B6A' opacity='0.45'/%3E%3Ccircle cx='50' cy='250' r='130' fill='%23FAF6EE' opacity='0.4'/%3E%3C/svg%3E" alt="Symbolbild Foto-Prompt-Generator App">
-      </div>
-      <div class="app-body">
-        <h3 class="app-title">Foto-Prompt-Generator</h3>
-        <p class="app-desc">Erstellt strukturierte Bildideen per Klick – ganz ohne externe Schnittstelle.</p>
-        <span class="app-link-label">
-          App ansehen
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
-        </span>
-      </div>
-    </a>
+        <span class="link-text">Web App öffnen →</span>
+      </a>
 
-    <a class="app-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Bildergalerie öffnen (öffnet in neuem Tab)">
-      <div class="app-image-wrap">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%232C6C68'/%3E%3Ccircle cx='80' cy='220' r='120' fill='%23B85C36' opacity='0.4'/%3E%3Ccircle cx='330' cy='70' r='100' fill='%237C8B6A' opacity='0.45'/%3E%3C/svg%3E" alt="Symbolbild Bildergalerie App">
-      </div>
-      <div class="app-body">
-        <h3 class="app-title">Bildergalerie</h3>
-        <p class="app-desc">Übersichtliche Foto-Sammlung mit Kategorien und Lightbox-Ansicht.</p>
-        <span class="app-link-label">
-          App ansehen
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
-        </span>
-      </div>
-    </a>
+      <!-- ================= KACHEL ENDE: Web App 1 ================= -->
 
-    <a class="app-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="E-Book 10 Lieder in 10 Wochen öffnen (öffnet in neuem Tab)">
-      <div class="app-image-wrap">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%237C8B6A'/%3E%3Ccircle cx='330' cy='230' r='120' fill='%232C6C68' opacity='0.4'/%3E%3Ccircle cx='60' cy='60' r='110' fill='%23B85C36' opacity='0.4'/%3E%3C/svg%3E" alt="Symbolbild E-Book 10 Lieder in 10 Wochen">
-      </div>
-      <div class="app-body">
-        <h3 class="app-title">10 Lieder in 10 Wochen</h3>
-        <p class="app-desc">Das E-Book für den entspannten Einstieg in die Gitarre – Schritt für Schritt.</p>
-        <span class="app-link-label">
-          Mehr erfahren
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
-        </span>
-      </div>
-    </a>
+
+      <!-- ================= KACHEL START: Web App 2 ================= -->
+
+      <!--
+        PLATZHALTER Link:
+        Ersetze https://example.com/app2 durch die Adresse
+        deiner zweiten Web App.
+        target="_blank" öffnet die Seite in einem neuen Tab.
+        Wenn du das nicht willst, lösche target="_blank"
+        und rel="noopener" einfach heraus.
+      -->
+      <a class="kachel" href="https://acoustix-guitar.github.io/video-studio/index.html" target="_blank" rel="noopener">
+
+        <!--
+          PLATZHALTER Screenshot:
+          Ersetze die folgende Zeile (das <div>...</div>)
+          durch dein Bild, zum Beispiel:
+
+          <img class="screenshot" src="screenshot2.jpg" alt="Screenshot von Web App 2">
+
+          Die Bilddatei screenshot2.jpg legst du in denselben
+          Ordner wie diese index.html.
+          Den alt-Text beschreibst du kurz, was man sieht.
+        -->
+        <div class="screenshot screenshot-platzhalter"><img class="screenshot" src="video.png" alt="Screenshot von Web App 2"></div>
+
+        <!-- PLATZHALTER Titel: Name deiner zweiten Web App -->
+        <h2>Video Editor</h2>
+
+        <!-- PLATZHALTER Beschreibung: 1–2 kurze Sätze zu dieser Web App -->
+        <p>Videos bearbeiten und erstellen.</p>
+
+        <span class="link-text">Web App öffnen →</span>
+      </a>
+
+      <!-- ================= KACHEL ENDE: Web App 2 ================= -->
+
+
+      <!-- HIER WEITERE KACHELN EINFÜGEN (Anleitung siehe oben: NEUE KACHEL) -->
+
+    </main>
+
+    <!-- PLATZHALTER Fußzeile: Text kannst du hier ändern -->
+    <footer>© Wolfram Fiedler</footer>
 
   </div>
-</main>
-
-<footer class="site-footer">
-  <p>&copy; <span id="jahr"></span> Wolfram Fiedler</p>
-  <p>Gitarrenlernen mit Freude – für alle, die neu beginnen.</p>
-</footer>
-
-<script>
-  // Aktuelles Jahr automatisch einsetzen
-  document.getElementById('jahr').textContent = new Date().getFullYear();
-</script>
-
 </body>
 </html>
